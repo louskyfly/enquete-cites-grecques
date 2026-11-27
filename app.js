@@ -71,6 +71,9 @@
   function saveAnswer(qid, patch) {
     state.answers[qid] = Object.assign({}, state.answers[qid] || {}, patch, { answeredAt: Date.now() });
     save();
+    const t = $('#toast');
+    if (t) t.classList.remove('show');
+    clearTimeout(toastTimer);
     if (current) renderRail(current);
     updateNextLabel();
     updateProgress();
@@ -260,7 +263,6 @@
     const left = remaining(current);
     if (left > 0) {
       const nextQ = current.questions.find((q) => !isAnswered(q));
-      toast(`Il reste ${left} question${left > 1 ? 's' : ''} à traiter.`);
       if (nextQ) setTimeout(() => openQuestion(nextQ), 260);
       return;
     }

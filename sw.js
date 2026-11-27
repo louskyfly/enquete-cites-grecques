@@ -1,6 +1,6 @@
 /* Service worker — Le monde des cités grecques
    Cache l'application après le premier chargement pour un usage hors ligne. */
-const CACHE = 'cites-grecques-v2';
+const CACHE = 'cites-grecques-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,28 @@ const ASSETS = [
   './cover.png',
   './icon-180.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './assets/photos/acropole.jpg',
+  './assets/photos/athenes-ville.jpg',
+  './assets/photos/coin.jpg',
+  './assets/photos/delphes.jpg',
+  './assets/photos/ferry.jpg',
+  './assets/photos/fishing.jpg',
+  './assets/photos/hotel.jpg',
+  './assets/photos/musee.jpg',
+  './assets/photos/patras.jpg',
+  './assets/photos/poseidon.jpg',
+  './assets/photos/pythie.jpg',
+  './assets/photos/sounion.jpg',
+  './assets/photos/sounion-wide.jpg',
+  './assets/photos/sphinx.jpg',
+  './assets/photos/stade.jpg',
+  './assets/maps/route.jpg',
+  './assets/maps/route-scene.jpg',
+  './assets/maps/mers.jpg',
+  './assets/maps/patras.jpg',
+  './assets/maps/athenes.jpg',
+  './assets/maps/sounion.jpg'
 ];
 
 self.addEventListener('install', (event) => {

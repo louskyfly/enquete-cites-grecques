@@ -38,12 +38,12 @@
       next: 'patras'
     },
     patras: {
-      id: 'patras', act: 1, place: 'Patras · 21 h 10', title: 'Théodoros',
+      id: 'patras', act: 1, place: 'Patras · 21 h 10', title: 'Le proviseur',
       beats: [
         { who: 'Narrateur', text: 'Bienvenue à Patras ! La ville s’étend au bord du golfe de Corinthe, dans le Péloponnèse.' },
-        { who: 'Narrateur', text: 'Vous rejoignez votre hôtel pour la nuit. Sur la terrasse, vous rencontrez Théodoros, votre guide : il connaît la Grèce comme sa poche.' },
-        { who: 'Théodoros', text: 'Demain, je vous emmène là où les dieux parlaient aux hommes. Reposez-vous bien…' },
-        { who: 'Narrateur', text: 'Le lendemain matin… plus personne. Théodoros a disparu. Sur la porte de sa chambre, un message vous attend.' }
+        { who: 'Narrateur', text: 'Vous dînez dans une taverne du port. M. Bérard, votre proviseur, vous accompagne : passionné d’histoire, il vous a promis une surprise pour le retour.' },
+        { who: 'M. Bérard', text: 'Demain, je vous emmène là où les dieux parlaient aux hommes. Et surtout… ouvrez l’œil. Un bon enquêteur ne se contente pas de regarder.' },
+        { who: 'Narrateur', text: 'Le lendemain matin… plus personne. Le proviseur a disparu. Sur la porte de sa chambre, un message vous attend.' }
       ],
       questions: ['q3'],
       hotspots: [{ id: 'hs-patras', x: 72, y: 34, label: 'Où sommes-nous ?', doc: 'patras' }],
@@ -52,9 +52,9 @@
     chambre: {
       id: 'chambre', act: 2, place: 'Hôtel de Patras · 7 h 05', title: 'La chambre vide',
       beats: [
-        { who: 'Narrateur', text: 'Le couloir de l’hôtel est silencieux. La porte de Théodoros est entrouverte.' },
+        { who: 'Narrateur', text: 'Le couloir de l’hôtel est silencieux. La porte du proviseur est entrouverte.' },
         { who: 'Narrateur', text: 'Sur le lit, un bout de papier couvert de signes étranges. On dirait du grec… et il faut le traduire.' },
-        { who: 'Narrateur', text: 'Un message est punaisé sur la porte : « Si vous voulez me retrouver, suivez les dieux. — T. »' }
+        { who: 'Narrateur', text: 'Un message est punaisé sur la porte : « Si vous voulez me retrouver, suivez les dieux. — M. B. »' }
       ],
       questions: ['q4'],
       hotspots: [
@@ -133,9 +133,9 @@
       next: 'musee'
     },
     musee: {
-      id: 'musee', act: 4, place: 'Athènes · 11 h 10', title: 'La veste de Théodoros',
+      id: 'musee', act: 4, place: 'Athènes · 11 h 10', title: 'La veste du proviseur',
       beats: [
-        { who: 'Narrateur', text: 'Près du Parthénon, une veste oubliée sur un muret. C’est celle de Théodoros !' },
+        { who: 'Narrateur', text: 'Près du Parthénon, une veste oubliée sur un muret. C’est celle du proviseur !' },
         { who: 'Narrateur', text: 'Dans la poche, un billet d’entrée. Un mot est écrit à la main : « Suivez la chouette. »' },
         { who: 'Narrateur', text: 'Le billet indique un lieu. À vous de trouver lequel.' }
       ],
@@ -161,7 +161,7 @@
       id: 'poseidon', act: 5, place: 'Musée de l’Acropole · 12 h 20', title: 'Le dieu au trident',
       beats: [
         { who: 'Narrateur', text: 'En traversant la galerie, un éclat de bronze attire votre regard. Une statue colossale, les bras ouverts, brandit un trident.' },
-        { who: 'Narrateur', text: 'Sur la pointe du trident, le badge de guide de Théodoros ! Une nouvelle piste.' },
+        { who: 'Narrateur', text: 'Sur la pointe du trident, le badge du proviseur ! Une nouvelle piste.' },
         { who: 'Narrateur', text: 'Quel dieu est représenté ? Et où se trouve son grand temple, tout près d’Athènes ?' }
       ],
       questions: ['q16', 'q17'],
@@ -186,10 +186,12 @@
       next: 'final'
     },
     final: {
-      id: 'final', act: 6, place: 'Cap Sounion · 18 h 10', title: 'Théodoros',
+      id: 'final', act: 6, place: 'Cap Sounion · 18 h 10', title: 'Le proviseur',
       beats: [
-        { who: 'Théodoros', text: 'Bravo ! Vous avez relevé tous les défis et suivi ma trace jusqu’au bout.' },
-        { who: 'Théodoros', text: 'Je voulais vous faire découvrir la Grèce autrement : ses sanctuaires, ses cités, ses mythes et sa mer.' },
+        { who: 'M. Bérard', text: 'Bravo ! Vous avez relevé tous les défis et suivi ma trace jusqu’au bout.' },
+        { who: 'M. Bérard', text: 'Je ne me suis pas perdu : je vous ai préparé une chasse au trésor. Je voulais que vous découvriez la Grèce par vous-mêmes, et que vous en rapportiez les clés.' },
+        { who: 'Narrateur', text: 'Il montre la mer, les colonnes, la lumière : la cité, le sanctuaire, le mythe et la mer. Les clés sont réunies.' },
+        { who: 'M. Bérard', text: 'Rentrez maintenant. Vous avez de quoi raconter votre voyage… et je crois que le retour sera moins silencieux que l’aller.' },
         { who: 'Narrateur', text: 'Le soleil descend sur le cap Sounion. Il est temps de rassembler vos conclusions dans le carnet.' }
       ],
       questions: [],
@@ -202,41 +204,38 @@
     q1: {
       id: 'q1', n: 1, act: 1, title: 'Le trajet en bus',
       prompt: 'Estimez approximativement le nombre de kilomètres et le temps de voyage nécessaire par la route pour relier Montpellier à Ravenne (Italie).',
-      kind: 'open', doc: 'route',
-      hint: 'Servez-vous de l’échelle de la carte : 1 cm ≈ 100 km. En bus, comptez environ 100 km par heure, avec des pauses.',
-      vocab: { term: 'Ravenne', def: 'ville d’Italie, au sud de Venise, célèbre pour ses mosaïques.' },
+      kind: 'open', minWords: 6, doc: 'route',
+      hint: 'Aidez-vous de l’échelle et des grandes villes traversées. Combien de temps faut-il pour traverser la France, puis l’Italie ?',
       search: 'distance route Montpellier Ravenne',
       answer: 'Environ 900 km et 9 à 10 heures de route, selon l’itinéraire et les pauses.'
     },
     q2: {
       id: 'q2', n: 2, act: 1, title: 'Les mers traversées',
       prompt: 'D’après la carte, quelles mers avez-vous traversées ? Comment nomme-t-on de manière plus générale cette grande mer très célèbre, très utilisée par les peuples antiques ?',
-      kind: 'open', doc: 'mers',
-      hint: 'Repérez les noms écrits en bleu sur la carte. La grande mer au sud de l’Europe porte un nom qui commence par « Médi… ».',
+      kind: 'open', minWords: 5, doc: 'mers',
+      hint: 'Repérez les noms des mers sur la carte. Quelle grande mer relie l’Europe, l’Afrique et l’Asie ?',
       search: 'mers traversées Ravenne Patras',
       answer: 'La mer Adriatique, puis la mer Ionienne. Plus généralement, la mer Méditerranée.'
     },
     q3: {
       id: 'q3', n: 3, act: 1, title: 'La région de Patras',
       prompt: 'Comment s’appelle la région de Patras ?',
-      kind: 'open', doc: 'patras',
-      hint: 'Regardez la carte : Patras se trouve sur la grande péninsule du sud de la Grèce, reliée au continent par un pont.',
-      vocab: { term: 'Péloponnèse', def: 'grande péninsule du sud de la Grèce, reliée au continent par le pont Rion-Antirion.' },
+      kind: 'open', minWords: 2, doc: 'patras',
+      hint: 'Cherchez la grande péninsule au sud de la Grèce. Quel pont la relie au continent ?',
       answer: 'Patras se trouve dans le Péloponnèse, dans la région de l’Achaïe.'
     },
     q4: {
       id: 'q4', n: 4, act: 2, title: 'Le mot grec',
       prompt: 'Qu’est-il écrit sur cet indice ?',
-      kind: 'open', doc: 'papier',
-      hint: 'Utilisez le tableau de l’alphabet grec. Δ = D, ε = e, λ = l, φ = f, ο = o, ι = i.',
+      kind: 'open', minWords: 1, doc: 'papier',
+      hint: 'Utilisez le tableau de l’alphabet grec, lettre par lettre. Écrivez ensuite le nom en français.',
       answer: 'Δελφοί se lit « Delphes » : c’est le nom du sanctuaire d’Apollon, en Grèce centrale.'
     },
     q5: {
       id: 'q5', n: 5, act: 3, title: 'Sanctuaire et panhellénique',
       prompt: 'Donnez la définition de « sanctuaire grec » et de « panhellénique ».',
-      kind: 'open', doc: 'sanctuaire',
-      hint: 'Un sanctuaire est un lieu consacré à un dieu. « Pan- » signifie « tout », et « hellénique » veut dire « grec ».',
-      vocab: { term: 'Panhellénique', def: 'qui rassemble tous les Grecs, de toutes les cités.' },
+      kind: 'open', minWords: 8, doc: 'sanctuaire',
+      hint: 'Un sanctuaire est un lieu consacré à un dieu. Que signifie « pan- » dans « panhellénique » ?',
       answer: 'Un sanctuaire est un lieu sacré consacré à un dieu, avec un temple, un autel et parfois un oracle. Panhellénique signifie « qui rassemble tous les Grecs », de toutes les cités.'
     },
     q6: {
@@ -244,24 +243,23 @@
       prompt: 'À quelle divinité ce sanctuaire est-il dédié ?',
       kind: 'choice', doc: 'sanctuaire',
       options: ['Apollon', 'Poséidon', 'Zeus', 'Athéna'], correct: 0,
-      good: 'Exact ! Delphes est le grand sanctuaire d’Apollon, dieu de la lumière, de la musique et de la prophétie.',
-      bad: 'Non. Regardez le temple principal : c’est celui d’Apollon, le dieu qui parle par la bouche de la Pythie.',
-      hint: 'Le temple principal de Delphes lui est consacré. C’est le dieu de la lumière, de la musique et de la prophétie.',
+      good: 'Bonne réponse.',
+      bad: 'Ce n’est pas la bonne réponse. Relisez le nom du temple sur le document.',
+      hint: 'Quel dieu est associé au laurier, à la lumière et à la prophétie ? Relisez le document.',
       answer: 'Apollon.'
     },
     q7: {
       id: 'q7', n: 7, act: 3, title: 'Le stade et les jeux',
       prompt: 'Pourquoi y a-t-il un stade dans le sanctuaire ? Qu’est-ce qui est organisé tous les 4 ans ? Que remportaient les vainqueurs ?',
-      kind: 'open', doc: 'jeux',
-      hint: 'Le stade accueille des concours sportifs. Les jeux les plus célèbres sont les jeux Olympiques ; à Delphes, ce sont les jeux… Pythiques.',
+      kind: 'open', minWords: 8, doc: 'jeux',
+      hint: 'Le stade accueille des concours. Quels jeux les Grecs organisaient-ils en l’honneur d’un dieu ? Que recevait le vainqueur ?',
       answer: 'Le stade accueille les concours sportifs des fêtes religieuses. Tous les quatre ans, les jeux Pythiques sont organisés en l’honneur d’Apollon. Les vainqueurs recevaient une couronne de laurier.'
     },
     q8: {
       id: 'q8', n: 8, act: 3, title: 'La Pythie',
       prompt: 'Qui est la Pythie ? Quel est son rôle ?',
-      kind: 'open', doc: 'pythie',
-      hint: 'Elle n’est pas une déesse : elle est la prêtresse d’Apollon. Elle transmet les réponses du dieu à ceux qui viennent le consulter.',
-      vocab: { term: 'Oracle', def: 'réponse d’un dieu à une question posée par un humain.' },
+      kind: 'open', minWords: 6, doc: 'pythie',
+      hint: 'Elle est la prêtresse d’Apollon. Que fait-elle pour ceux qui viennent la consulter ?',
       answer: 'La Pythie est la prêtresse d’Apollon à Delphes. Elle rend les oracles du dieu : elle transmet ses réponses aux questions des Grecs.'
     },
     q9: {
@@ -272,53 +270,50 @@
         { label: 'La ville', options: ['Athènes', 'Delphes', 'Sparte'], correct: 0 },
         { label: 'La déesse', options: ['Athéna', 'Artémis', 'Héra'], correct: 0 }
       ],
-      hint: 'La chouette et la branche d’olivier sont les symboles de la cité d’Athènes. Leur déesse protectrice porte un casque et une lance.',
+      hint: 'La chouette et l’olivier sont les symboles d’une cité et de sa déesse. Les reconnaissez-vous ?',
       answer: 'À Athènes. La chouette est l’attribut d’Athéna, la déesse protectrice de la cité.'
     },
     q10: {
       id: 'q10', n: 10, act: 4, title: 'L’Acropole',
       prompt: 'Présentez en quelques mots l’Acropole d’Athènes. Quelle est sa fonction ?',
-      kind: 'open', doc: 'acropole',
-      hint: 'Acropole signifie « ville haute ». C’est une colline fortifiée, au centre de la cité. Le Parthénon y est dédié à Athéna.',
-      vocab: { term: 'Acropole', def: 'colline fortifiée au centre d’une cité grecque, souvent consacrée à la divinité protectrice.' },
+      kind: 'open', minWords: 6, doc: 'acropole',
+      hint: 'Acropole signifie « ville haute ». Que trouve-t-on au sommet ? À quoi cela sert-il ?',
       answer: 'L’Acropole est la colline fortifiée au centre d’Athènes. C’est le centre religieux de la cité : on y trouve le Parthénon, dédié à Athéna, et d’autres sanctuaires.'
     },
     q11: {
       id: 'q11', n: 11, act: 4, title: 'De quoi est faite une cité ?',
       prompt: 'Expliquez de quoi une cité grecque est composée.',
-      kind: 'open', doc: 'cite',
-      hint: 'Pensez au plan : la ville haute, la ville basse avec l’agora, la campagne autour, le port. Et surtout : les habitants, les citoyens.',
-      vocab: { term: 'Cité', def: 'un territoire (ville et campagne) et une communauté de citoyens qui partagent les mêmes lois et les mêmes dieux.' },
+      kind: 'open', minWords: 8, doc: 'cite',
+      hint: 'Regardez le plan : la ville, la campagne, le port. Et qui vit dans la cité ?',
       answer: 'Une cité grecque est composée d’une ville (asty) avec son acropole, son agora et ses temples, d’un territoire rural (chôra) et d’une communauté de citoyens. Elle peut aussi avoir un port.'
     },
     q12: {
       id: 'q12', n: 12, act: 4, title: 'Le billet',
-      prompt: 'Où devez-vous vous rendre maintenant ? Marquez la réponse sur votre copie et cliquez sur le bon endroit du billet.',
+      prompt: 'Où devez-vous vous rendre maintenant ? Cliquez sur le bon endroit du billet.',
       kind: 'ticket', doc: 'billet',
-      hint: 'Cherchez le mot grec ΜΟΥΣΕΙΟ sur le billet. Il signifie « musée ».',
+      hint: 'Cherchez le mot grec qui signifie « musée » sur le billet.',
       answer: 'Au musée de l’Acropole.'
     },
     q13: {
       id: 'q13', n: 13, act: 5, title: 'Décrire le sphinx',
       prompt: 'Décrivez le sphinx.',
-      kind: 'open', doc: 'sphinx',
-      hint: 'Regardez la statue : un corps de lion, des ailes, une tête de femme. C’est une créature mythologique, mi-animale, mi-humaine.',
-      vocab: { term: 'Sphinx', def: 'créature mythologique à corps de lion, ailes d’oiseau et tête de femme, qui pose une énigme aux voyageurs.' },
+      kind: 'open', minWords: 6, doc: 'sphinx',
+      hint: 'Observez la statue : un corps, des ailes, un visage. De quel animal et de quel être humain est-elle composée ?',
       answer: 'Le sphinx a un corps de lion, des ailes d’oiseau et une tête de femme. C’est une créature mythologique gardienne, qui pose une énigme aux voyageurs.'
     },
     q14: {
       id: 'q14', n: 14, act: 5, title: 'L’énigme',
       prompt: 'Quelle est la réponse de l’énigme ?',
       sub: '« Quel est l’animal qui marche à quatre pattes le matin, à deux pattes le midi et à trois pattes le soir ? »',
-      kind: 'open', doc: 'sphinx',
-      hint: 'Matin, midi, soir : ce sont les âges de la vie. Bébé, adulte, vieillard.',
+      kind: 'open', minWords: 1, doc: 'sphinx',
+      hint: 'Pensez aux trois âges de la vie : l’enfance, l’âge adulte, la vieillesse.',
       answer: 'L’homme : bébé, il marche à quatre pattes ; adulte, sur deux jambes ; vieux, il s’aide d’une canne.'
     },
     q15: {
       id: 'q15', n: 15, act: 5, title: 'Le drame d’Œdipe',
       prompt: 'Qui Œdipe a-t-il tué avant de vaincre le Sphinx ? Qui épouse-t-il après ? Pourquoi est-ce un drame ?',
-      kind: 'open', doc: 'sphinx',
-      hint: 'Œdipe ne connaît pas ses parents. Il tue un homme dans une querelle, puis épouse la reine de Thèbes… sans savoir qui ils sont.',
+      kind: 'open', minWords: 8, doc: 'sphinx',
+      hint: 'Cherchez l’histoire d’Œdipe : qui tue-t-il ? qui épouse-t-il ? Pourquoi est-ce un drame ?',
       answer: 'Œdipe tue son père Laïos, puis épouse sa mère Jocaste. C’est un drame parce qu’il accomplit sans le savoir la prophétie : parricide et inceste.'
     },
     q16: {
@@ -326,16 +321,16 @@
       prompt: 'Quelle est la divinité représentée ?',
       kind: 'choice', doc: 'badge',
       options: ['Artémis', 'Apollon', 'Héraclès', 'Poséidon'], correct: 3,
-      good: 'Bravo ! Le trident et la mer désignent Poséidon, le dieu des océans et des séismes.',
-      bad: 'Non. Regardez l’attribut : un trident. C’est l’arme du dieu de la mer.',
-      hint: 'Le trident est l’arme du dieu de la mer. Son nom commence par « Poséi… ».',
+      good: 'Bonne réponse.',
+      bad: 'Ce n’est pas la bonne réponse. Observez l’objet qu’il tient.',
+      hint: 'Regardez l’objet qu’il tient : c’est une arme liée à la mer.',
       answer: 'Poséidon.'
     },
     q17: {
       id: 'q17', n: 17, act: 5, title: 'Le temple de Poséidon',
       prompt: 'À proximité d’Athènes, où se trouve le principal temple de Poséidon ?',
-      kind: 'open', doc: 'sounion',
-      hint: 'Regardez la carte de l’Attique : le temple est posé sur un cap, au bout d’une péninsule, face à la mer Égée.',
+      kind: 'open', minWords: 2, doc: 'sounion',
+      hint: 'Regardez la carte de l’Attique : le temple est sur un cap, au sud d’Athènes.',
       answer: 'Au cap Sounion, à la pointe sud de l’Attique (à environ 70 km d’Athènes par la route).'
     },
     q18: {
@@ -343,17 +338,16 @@
       prompt: 'Quelle activité économique est représentée sur l’image ?',
       kind: 'choice', doc: 'littoral',
       options: ['La pêche', 'L’agriculture', 'L’industrie'], correct: 0,
-      good: 'Oui : des barques, des filets et un petit port de pêche.',
-      bad: 'Regardez les barques et les filets : c’est une activité liée à la mer.',
-      hint: 'Les barques rentrent au port avec leurs filets. C’est une activité très ancienne sur les côtes grecques.',
+      good: 'Bonne réponse.',
+      bad: 'Ce n’est pas la bonne réponse. Regardez les barques et les filets.',
+      hint: 'Regardez les barques, les filets et le port.',
       answer: 'La pêche.'
     },
     q19: {
       id: 'q19', n: 19, act: 6, title: 'La littoralisation',
       prompt: 'Cherchez la définition de littoralisation et écrivez-la sur la copie.',
-      kind: 'open', doc: 'littoral',
-      hint: 'Le littoral est la zone où la terre rencontre la mer. La littoralisation, c’est le mouvement de concentration des populations et des activités sur les côtes.',
-      vocab: { term: 'Littoralisation', def: 'concentration croissante des populations et des activités sur les littoraux.' },
+      kind: 'open', minWords: 6, doc: 'littoral',
+      hint: 'Le littoral est la zone où la terre rencontre la mer. Que se passe-t-il sur les côtes ?',
       search: 'définition littoralisation géographie',
       answer: 'La littoralisation est la concentration croissante des populations et des activités sur les littoraux.'
     }
@@ -382,12 +376,12 @@
       zoomText: 'Patras, dans la région de l’Achaïe, au nord-ouest du Péloponnèse.'
     },
     note: {
-      title: 'Le message de Théodoros', kicker: 'Indice · hôtel de Patras', art: 'note',
+      title: 'Le message du proviseur', kicker: 'Indice · hôtel de Patras', art: 'note',
       caption: 'Message retrouvé sur la porte de la chambre 12.',
-      body: '<p>« Si vous voulez me retrouver, suivez les dieux. La Grèce vous attend. — T. »</p><p>Théodoros ne donne pas la destination : il donne une méthode. Le papier trouvé dans la chambre devrait en dire plus.</p>'
+      body: '<p>« Si vous voulez me retrouver, suivez les dieux. La Grèce vous attend. — M. B. »</p><p>Le proviseur ne donne pas la destination : il donne une méthode. Le papier trouvé dans la chambre devrait en dire plus.</p>'
     },
     papier: {
-      title: 'Le papier grec', kicker: 'Indice · chambre de Théodoros', art: 'papier',
+      title: 'Le papier grec', kicker: 'Indice · chambre du proviseur', art: 'papier',
       caption: 'Un mot en majuscules grecques, et un tableau de l’alphabet pour le déchiffrer.',
       body: '<p>Le mot est écrit en <b>grec majuscule</b> : ΔΕΛΦΟΙ. En utilisant l’alphabet, on obtient <b>Delphes</b>.</p><p>Delphes est un sanctuaire consacré à Apollon, au pied du mont Parnasse. C’est la première étape de la piste.</p>',
       zoom: { scale: 1.9, x: '50%', y: '26%' },
@@ -436,9 +430,9 @@
       zoomText: 'L’acropole domine la ville ; l’agora est la place du marché et de la vie politique ; la chôra nourrit la cité ; le port l’ouvre sur la mer.'
     },
     billet: {
-      title: 'Le billet de Théodoros', kicker: 'Indice · musée de l’Acropole', art: 'billet',
-      caption: 'Billet d’entrée du musée de l’Acropole, avec un mot de Théodoros.',
-      body: '<p>Le billet porte le nom du <b>musée de l’Acropole</b> : ΜΟΥΣΕΙΟ ΑΚΡΟΠΟΛΗΣ. C’est là que Théodoros vous attend… ou plutôt, c’est là qu’il a laissé un nouvel indice.</p><p>Le mot « Suivez la chouette » renvoie à Athéna, dont la chouette est le symbole.</p>',
+      title: 'Le billet du proviseur', kicker: 'Indice · musée de l’Acropole', art: 'billet',
+      caption: 'Billet d’entrée du musée de l’Acropole, avec un mot du proviseur.',
+      body: '<p>Le billet porte le nom du <b>musée de l’Acropole</b> : ΜΟΥΣΕΙΟ ΑΚΡΟΠΟΛΗΣ. C’est là que le proviseur vous attend… ou plutôt, c’est là qu’il a laissé un nouvel indice.</p><p>Le mot « Suivez la chouette » renvoie à Athéna, dont la chouette est le symbole.</p>',
       zoom: { scale: 1.9, x: '40%', y: '35%' },
       zoomText: 'ΜΟΥΣΕΙΟ ΑΚΡΟΠΟΛΗΣ : « musée de l’Acropole ». Le lieu est écrit en grec sur le billet.'
     },
@@ -464,9 +458,9 @@
       zoomText: 'Port de pêche, hôtels, maisons, route : sur cette côte, les hommes et les activités se pressent au bord de l’eau.'
     },
     badge: {
-      title: 'Le badge de Théodoros', kicker: 'Indice · musée', art: 'badge',
-      caption: 'Badge de guide retrouvé sur le trident de Poséidon.',
-      body: '<p>Le badge porte le nom de Théodoros et le mot <b>GUIDE</b>. Théodoros est passé par là : il a laissé une nouvelle piste.</p><p>Le trident appartient à <b>Poséidon</b>, le dieu de la mer. Son grand temple se trouve au cap Sounion, au sud d’Athènes.</p>'
+      title: 'Le badge du proviseur', kicker: 'Indice · musée', art: 'badge',
+      caption: 'Badge du proviseur retrouvé sur le trident de Poséidon.',
+      body: '<p>Le badge porte le nom de M. Bérard et le mot <b>PROVISEUR</b>. Le proviseur est passé par là : il a laissé une nouvelle piste.</p><p>Le trident appartient à <b>Poséidon</b>, le dieu de la mer. Son grand temple se trouve au cap Sounion, au sud d’Athènes.</p>'
     }
   };
 
@@ -480,8 +474,9 @@
   ];
 
   const RULES = [
-    { icon: 'i-question', title: 'En binôme', text: 'Travaillez à deux. Une feuille et un crayon suffisent pour noter les indices et rédiger les réponses.' },
-    { icon: 'i-book', title: 'Des phrases construites', text: 'Répondez par des phrases complètes, en reprenant les mots de la question. Relisez-vous à la fin.' },
+    { icon: 'i-question', title: 'En binôme', text: 'Un iPad pour deux. Les réponses se saisissent dans l’application ; la feuille peut servir de brouillon.' },
+    { icon: 'i-book', title: 'Des phrases construites', text: 'Répondez par des phrases complètes, en reprenant les mots de la question. Relisez-vous avant de valider.' },
+    { icon: 'i-lock', title: 'Lire, puis répondre', text: 'Lisez tout le contexte en bas à gauche : le cadenas se lève. Chaque question doit être validée pour avancer ; la pastille rouge indique ce qu’il reste.' },
     { icon: 'i-search', title: 'Les pastilles dorées', text: 'Touchez les pastilles pour ouvrir un document. Utilisez la loupe pour examiner un détail de plus près.' },
     { icon: 'i-wifi', title: 'Le bouton Wifi', text: 'Certaines questions proposent une recherche internet. Elle peut aider, mais les documents suffisent souvent.' }
   ];
@@ -489,7 +484,7 @@
   const MAP_STOPS = [
     { n: 1, place: 'Montpellier', detail: 'Le départ, en bus', x: 18, y: 72 },
     { n: 2, place: 'Ravenne', detail: 'La traversée en ferry', x: 38, y: 48 },
-    { n: 3, place: 'Patras', detail: 'Théodoros disparaît', x: 52, y: 58 },
+    { n: 3, place: 'Patras', detail: 'Le proviseur disparaît', x: 52, y: 58 },
     { n: 4, place: 'Delphes', detail: 'Le sanctuaire d’Apollon', x: 63, y: 44 },
     { n: 5, place: 'Athènes', detail: 'L’Acropole et le musée', x: 76, y: 52 },
     { n: 6, place: 'Cap Sounion', detail: 'Le temple de Poséidon', x: 86, y: 66 }

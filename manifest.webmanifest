@@ -1,7 +1,7 @@
 {
   "name": "Le monde des cités grecques",
   "short_name": "Cités grecques",
-  "description": "Jeu de piste interactif pour la classe de 6e : sur la piste de Théodoros, de Montpellier au cap Sounion.",
+  "description": "Jeu de piste interactif pour la classe de 6e : sur la piste du proviseur, de Montpellier au cap Sounion.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

@@ -6,7 +6,7 @@
 
   const D = window.GREECE;
   const ART = window.ART;
-  const SAVE_KEY = 'cites-grecques-v1';
+  const SAVE_KEY = 'cites-grecques-v2';
   const TOTAL = Object.keys(D.QUESTIONS).length;
   const SCENE_ORDER = Object.keys(D.SCENES);
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -27,13 +27,12 @@
   /* ---------- état ---------- */
   function defaultState() {
     return {
-      version: 1,
+      version: 2,
       started: false,
       scene: 'bus',
       name1: '',
       name2: '',
-      seen: {},
-      notes: {},
+      answers: {},
       visited: {},
       completed: false,
       rulesSeen: false,
@@ -46,14 +45,35 @@
       const raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return null;
       const s = JSON.parse(raw);
-      if (!s || s.version !== 1) return null;
+      if (!s || s.version !== 2) return null;
       const d = defaultState();
       return Object.assign(d, s, {
-        seen: Object.assign({}, s.seen || {}),
-        notes: Object.assign({}, s.notes || {}),
+        answers: Object.assign({}, s.answers || {}),
         visited: Object.assign({}, s.visited || {})
       });
     } catch { return null; }
+  }
+
+  function answerOf(qid) { return state.answers[qid] || null; }
+  function isAnswered(qid) { return Boolean(state.answers[qid] && state.answers[qid].done); }
+  function answerText(q) {
+    const a = state.answers[q.id] || {};
+    if (q.kind === 'choice') return a.choice != null ? q.options[a.choice] : '';
+    if (q.kind === 'duo') return q.parts.map((p, pi) => `${p.label} : ${a.choices && a.choices[pi] != null ? p.options[a.choices[pi]] : '—'}`).join(' · ');
+    if (q.kind === 'ticket') return a.zone === 'museum' ? 'Le musée de l’Acropole' : (a.zone === 'city' ? 'Athènes' : (a.zone === 'owl' ? 'La chouette' : ''));
+    return a.text || '';
+  }
+  function remaining(scene) { return (scene.questions || []).filter((q) => !isAnswered(q)).length; }
+  function allAnswered(scene) { return (scene.questions || []).every((q) => isAnswered(q)); }
+  function allQuestionsAnswered() { return Object.values(D.QUESTIONS).every((q) => isAnswered(q.id)); }
+  function contextRead() { return Boolean(current) && beat >= current.beats.length - 1 && !typing; }
+
+  function saveAnswer(qid, patch) {
+    state.answers[qid] = Object.assign({}, state.answers[qid] || {}, patch, { answeredAt: Date.now() });
+    save();
+    if (current) renderRail(current);
+    updateNextLabel();
+    updateProgress();
   }
 
   function save() {
@@ -78,6 +98,7 @@
 
   /* ---------- écran-titre ---------- */
   function showTitle() {
+    document.body.classList.remove('map-scene');
     const art = $('#art');
     art.innerHTML = ART.scenes.title();
     art.firstChild?.classList.add('scene-in');
@@ -154,6 +175,7 @@
     }, 140);
 
     const act = actOf(scene.act);
+    document.body.classList.toggle('map-scene', id === 'bus');
     $('#hudEyebrow').textContent = `Acte ${act.roman} · ${act.title} · 6e`;
     $('#hudTitle').textContent = scene.title;
     $('#hudPlace').textContent = scene.place;
@@ -186,6 +208,7 @@
     const b = current.beats[beat];
     $('#dlgWho').textContent = b.who;
     typeText(b.text);
+    renderRail(current);
   }
 
   function typeText(text) {
@@ -193,7 +216,7 @@
     const el = $('#dlgText');
     el.textContent = '';
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { el.textContent = text; typing = false; updateNextLabel(); return; }
+    if (reduce) { el.textContent = text; typing = false; if (current) renderRail(current); updateNextLabel(); return; }
     typing = true;
     let i = 0;
     cursorEl = document.createElement('span');
@@ -207,6 +230,7 @@
         typeTimer = setTimeout(tick, 16);
       } else {
         typing = false;
+        if (current) renderRail(current);
         updateNextLabel();
       }
     };
@@ -218,6 +242,7 @@
     typing = false;
     clearTimeout(typeTimer);
     $('#dlgText').textContent = current.beats[beat].text;
+    renderRail(current);
     updateNextLabel();
   }
 
@@ -231,9 +256,11 @@
       updateNextLabel();
       return;
     }
-    if (!allSeen(current)) {
-      const nextQ = current.questions.find((q) => !state.seen[q]);
-      toast('Ouvrez les questions de cette étape pour continuer.');
+    if (!contextRead()) { finishTyping(); return; }
+    const left = remaining(current);
+    if (left > 0) {
+      const nextQ = current.questions.find((q) => !isAnswered(q));
+      toast(`Il reste ${left} question${left > 1 ? 's' : ''} à traiter.`);
       if (nextQ) setTimeout(() => openQuestion(nextQ), 260);
       return;
     }
@@ -249,49 +276,51 @@
   function updateNextLabel() {
     const btn = $('#dlgNext');
     if (!btn || !current) return;
-    const last = beat >= current.beats.length - 1;
-    const all = allSeen(current);
+    const read = contextRead();
+    const left = remaining(current);
     let label = 'Continuer';
-    if (last) {
-      if (!all) label = 'Questions';
-      else if (!current.next) label = 'Ouvrir mon carnet';
-      else label = 'Continuer';
+    let badge = '';
+    if (read && left > 0) {
+      label = 'Répondre';
+      badge = `<span class="badge-red">${left}</span>`;
+    } else if (read && !current.next) {
+      label = 'Ouvrir mon carnet';
     }
-    btn.innerHTML = `${label} <svg class="ico"><use href="#i-arrow"/></svg>`;
-    btn.classList.toggle('locked', last && !all);
-    btn.classList.toggle('ready', last && all);
-  }
-
-  function allSeen(scene) {
-    return (scene.questions || []).every((q) => Boolean(state.seen[q]));
-  }
-
-  function allQuestionsSeen() {
-    return Object.values(D.QUESTIONS).every((q) => Boolean(state.seen[q.id]));
+    btn.innerHTML = `${label} ${badge} <svg class="ico"><use href="#i-arrow"/></svg>`;
+    btn.classList.remove('locked');
+    btn.classList.toggle('ready', read && left === 0);
   }
 
   /* ---------- rail ---------- */
   function renderRail(scene) {
     const rail = $('#qrail');
     if (!scene.questions.length) { rail.innerHTML = ''; return; }
-    rail.innerHTML = `<p class="qrail-head">Questions · ${scene.questions.length}</p>` +
-      scene.questions.map((qid) => {
-        const q = D.QUESTIONS[qid];
-        const done = Boolean(state.seen[qid]);
-        return `<button class="qchip ${done ? 'done' : ''}" type="button" data-q="${qid}">
-          <span class="num">${done ? '✓' : q.n}</span>
-          <span><span class="qt">${esc(q.title)}</span><span class="qs">${done ? 'Question ouverte' : 'À ouvrir'}</span></span>
-        </button>`;
-      }).join('') +
-      `<p class="qrail-hint">${allSeen(scene) ? 'Toutes les questions sont ouvertes. Continuez l’enquête.' : 'Ouvrez chaque question avant de continuer.'}</p>`;
+    const locked = !contextRead();
+    const left = remaining(scene);
+    const head = locked
+      ? `<p class="qrail-head"><span class="lock"><svg class="ico"><use href="#i-lock"/></svg></span>Lisez le contexte<span class="badge">${scene.questions.length}</span></p>`
+      : `<p class="qrail-head"><span>Questions</span><span class="badge ${left === 0 ? 'ok' : ''}">${left === 0 ? '✓' : left}</span></p>`;
+    const chips = scene.questions.map((qid) => {
+      const q = D.QUESTIONS[qid];
+      const done = isAnswered(qid);
+      return `<button class="qchip ${done ? 'done' : ''} ${locked ? 'locked' : ''}" type="button" data-q="${qid}" ${locked ? 'aria-disabled="true"' : ''}>
+        <span class="num">${done ? '✓' : q.n}</span>
+        <span><span class="qt">${esc(q.title)}</span><span class="qs">${done ? 'Répondue' : (locked ? 'À lire' : 'À répondre')}</span></span>
+        ${!done && !locked ? '<span class="qbadge">1</span>' : ''}
+      </button>`;
+    }).join('');
+    const hint = locked
+      ? 'Lisez le contexte en bas à gauche pour débloquer les questions.'
+      : (left === 0 ? 'Toutes les questions sont répondues. Continuez l’enquête.' : `Il reste ${left} question${left > 1 ? 's' : ''} à traiter.`);
+    rail.innerHTML = head + chips + `<p class="qrail-hint">${hint}</p>`;
   }
 
   /* ---------- progression ---------- */
   function updateProgress() {
-    const seen = Object.keys(state.seen).filter((k) => D.QUESTIONS[k]).length;
-    $('#progressLabel').textContent = `${seen} / ${TOTAL} questions`;
-    $('#carnetCount').textContent = `${seen}/${TOTAL}`;
-    $('#progressBar').style.width = `${Math.round((seen / TOTAL) * 100)}%`;
+    const answered = Object.values(D.QUESTIONS).filter((q) => isAnswered(q.id)).length;
+    $('#progressLabel').textContent = `${answered} / ${TOTAL} réponses`;
+    $('#carnetCount').textContent = `${answered}/${TOTAL}`;
+    $('#progressBar').style.width = `${Math.round((answered / TOTAL) * 100)}%`;
     const idx = sceneIndex(state.scene);
     $('#sceneCounter').textContent = `Étape ${idx >= 0 ? idx + 1 : 1} / ${SCENE_ORDER.length}`;
   }
@@ -337,25 +366,24 @@
   }
 
   /* ---------- question ---------- */
-  function openQuestion(qid, back = null) {
+  function openQuestion(qid, back = null, force = false) {
     const q = D.QUESTIONS[qid];
     if (!q) return;
+    if (!force && !contextRead() && current && current.questions.includes(qid)) {
+      toast('Lisez d’abord tout le contexte en bas à gauche.');
+      return;
+    }
     backTo = back;
     docBackQ = null;
-    if (!state.seen[qid]) {
-      state.seen[qid] = true;
-      save();
-      if (current) renderRail(current);
-      updateProgress();
-      updateNextLabel();
-    }
     selectedDuo = {};
+    const a = answerOf(qid) || {};
+    const answered = isAnswered(qid);
     const act = actOf(q.act);
     let interaction = '';
 
     if (q.kind === 'choice') {
       interaction = `<div class="q-options" data-choice="${q.id}">
-        ${q.options.map((o, i) => `<button class="q-option" type="button" data-opt="${i}"><span class="letter">${'ABCD'[i]}</span>${esc(o)}</button>`).join('')}
+        ${q.options.map((o, i) => `<button class="q-option ${answered && a.choice === i ? 'selected' : ''}" type="button" data-opt="${i}"><span class="letter">${'ABCD'[i]}</span>${esc(o)}</button>`).join('')}
       </div><div class="q-feedback" id="qFeedback"></div>`;
     } else if (q.kind === 'duo') {
       interaction = `<div class="q-parts">
@@ -374,32 +402,34 @@
       </div>
       <p class="q-sub">Touchez le lieu où vous devez vous rendre sur le billet.</p>
       <div class="q-feedback" id="qFeedback"></div>`;
+    } else {
+      interaction = `<div class="q-notes">
+        <label for="qAnswer">Ma réponse</label>
+        <textarea id="qAnswer" placeholder="Rédigez votre réponse en une ou deux phrases…">${esc(a.text || '')}</textarea>
+        <p class="hintline">Au moins ${q.minWords || 5} mot(s). Votre réponse sera enregistrée pour la correction.</p>
+      </div>
+      <div class="q-error" id="qError"></div>
+      <div class="q-actions"><button class="btn primary small" type="button" id="qValidate">Valider ma réponse</button></div>`;
     }
 
     const docBtn = q.doc ? `<button class="btn ghost small" type="button" data-doc="${q.doc}" data-back-q="${q.id}">Ouvrir le document</button>` : '';
     const searchBtn = q.search ? `<a class="icon-btn" href="https://www.google.com/search?q=${encodeURIComponent(q.search)}" target="_blank" rel="noopener" title="Rechercher sur internet"><svg class="ico"><use href="#i-wifi"/></svg><span>Rechercher</span></a>` : '';
-    const vocab = q.vocab ? `<div class="q-vocab"><b>${esc(q.vocab.term)}</b> — ${esc(q.vocab.def)}</div>` : '';
     const sub = q.sub ? `<p class="q-sub">${esc(q.sub)}</p>` : '';
+    const status = `<span class="q-status ${answered ? 'ok' : ''}" id="qStatus">${answered ? 'Répondue' : 'À répondre'}</span>`;
 
     openModal(`
       ${head(`Question ${q.n} · Acte ${act.roman}`, q.title)}
       <div class="panel-body">
-        <div class="q-meta"><span class="q-num">Question ${q.n}</span><span class="q-act">${esc(act.title)} · ${TOTAL} questions</span></div>
+        <div class="q-meta"><span class="q-num">Question ${q.n}</span><span class="q-act">${esc(act.title)} · ${TOTAL} questions</span>${status}</div>
         <p class="q-prompt">${esc(q.prompt)}</p>
         ${sub}
         ${docBtn}
         ${interaction}
         <details class="q-hint"><summary>Coup de pouce</summary><div class="hint-body">${esc(q.hint || '')}</div></details>
-        ${vocab}
-        <div class="q-notes">
-          <label for="qNotes">Mon brouillon (facultatif)</label>
-          <textarea id="qNotes" placeholder="Notez ici vos idées, vos phrases ou les mots-clés de votre réponse…">${esc(state.notes[qid] || '')}</textarea>
-          <p class="hintline">Le brouillon reste sur cet iPad. La réponse finale se rédige sur la feuille.</p>
-        </div>
       </div>
       <div class="panel-foot">
-        <span class="foot-note">Question ${q.n} sur ${TOTAL}</span>
-        <div class="foot-actions">${searchBtn}<button class="btn primary small" type="button" data-save-close="${q.id}">Enregistrer et fermer</button></div>
+        <span class="foot-note">Question ${q.n} sur ${TOTAL} · ${answered ? 'répondue' : 'à répondre'}</span>
+        <div class="foot-actions">${searchBtn}<button class="btn primary small" type="button" data-close>Fermer</button></div>
       </div>`);
 
     bindQuestion(q);
@@ -407,13 +437,46 @@
 
   function bindQuestion(q) {
     const panel = $('#panel');
-    const ta = $('#qNotes', panel);
+    const setStatus = (ok) => {
+      const el = $('#qStatus', panel);
+      if (el) {
+        el.textContent = ok ? 'Répondue' : 'À répondre';
+        el.classList.toggle('ok', ok);
+      }
+      const foot = $('.panel-foot .foot-note', panel);
+      if (foot) foot.textContent = `Question ${q.n} sur ${TOTAL} · ${ok ? 'répondue' : 'à répondre'}`;
+    };
+    const ta = $('#qAnswer', panel);
     if (ta) {
       ta.addEventListener('input', () => {
         clearTimeout(noteTimer);
-        noteTimer = setTimeout(() => { state.notes[q.id] = ta.value; save(); }, 400);
+        noteTimer = setTimeout(() => {
+          state.answers[q.id] = Object.assign({}, state.answers[q.id] || {}, { text: ta.value });
+          save();
+        }, 400);
       });
-      ta.addEventListener('blur', () => { state.notes[q.id] = ta.value; save(); });
+      ta.addEventListener('blur', () => {
+        state.answers[q.id] = Object.assign({}, state.answers[q.id] || {}, { text: ta.value });
+        save();
+      });
+    }
+
+    if (q.kind === 'open') {
+      const validate = $('#qValidate', panel);
+      validate.addEventListener('click', () => {
+        const text = ta.value.trim();
+        const words = text.split(/\s+/).filter(Boolean).length;
+        const err = $('#qError', panel);
+        if (words < (q.minWords || 5)) {
+          err.className = 'q-error show';
+          err.textContent = `Écrivez une réponse d’au moins ${q.minWords || 5} mot(s).`;
+          ta.focus();
+          return;
+        }
+        err.className = 'q-error';
+        saveAnswer(q.id, { text, done: true });
+        setStatus(true);
+      });
     }
 
     if (q.kind === 'choice') {
@@ -426,6 +489,8 @@
           const fb = $('#qFeedback', panel);
           fb.className = `q-feedback show ${ok ? 'good' : 'bad'}`;
           fb.textContent = ok ? q.good : q.bad;
+          saveAnswer(q.id, { choice: i, correct: ok, done: true });
+          setStatus(true);
         });
       });
     }
@@ -457,8 +522,10 @@
         const fb = $('#qFeedback', panel);
         fb.className = `q-feedback show ${allOk ? 'good' : 'bad'}`;
         fb.textContent = allOk
-          ? 'Exact ! La chouette conduit à Athènes, la cité d’Athéna.'
-          : 'Pas encore. La chouette est le symbole d’Athènes et de sa déesse protectrice, Athéna.';
+          ? 'Bonne réponse. Les deux choix sont exacts.'
+          : 'Une des réponses est incorrecte. Aidez-vous des symboles de la monnaie.';
+        saveAnswer(q.id, { choices: Object.assign({}, selectedDuo), correct: allOk, done: true });
+        setStatus(true);
       });
     }
 
@@ -471,8 +538,10 @@
           const fb = $('#qFeedback', panel);
           fb.className = `q-feedback show ${ok ? 'good' : 'bad'}`;
           fb.textContent = ok
-            ? 'Bravo ! Vous êtes au musée de l’Acropole. Théodoros y a laissé un nouvel indice.'
-            : 'Ce n’est pas le lieu. Cherchez le mot grec ΜΟΥΣΕΙΟ, qui signifie « musée ».';
+            ? 'Bonne réponse.'
+            : 'Ce n’est pas le lieu. Cherchez le mot grec qui signifie « musée ».';
+          saveAnswer(q.id, { zone: zone.dataset.zone, correct: ok, done: true });
+          setStatus(true);
         });
       });
     }
@@ -520,9 +589,9 @@
     openModal(`
       ${head('Avant de partir', 'Les consignes de l’enquête')}
       <div class="panel-body">
-        <p class="doc-body" style="margin-top:0">Vous êtes en binôme. Cette application raconte l’enquête et donne les indices ; c’est vous qui rédigez les réponses sur votre feuille.</p>
+        <p class="doc-body" style="margin-top:0">Vous êtes en binôme. Cette application raconte l’enquête, donne les indices et garde vos réponses ; c’est vous qui les rédigez et qui les validez.</p>
         <div class="rules">${html}</div>
-        <div class="doc-highlight" style="margin-top:1cqw">Votre mission : retrouver Théodoros, le guide disparu, et comprendre ce que son parcours révèle du monde des cités grecques.</div>
+        <div class="doc-highlight" style="margin-top:1cqw">Votre mission : retrouver le proviseur disparu et comprendre ce que son parcours révèle du monde des cités grecques.</div>
       </div>
       <div class="panel-foot">
         <span class="foot-note">6 actes · 19 questions · environ 55 minutes</span>
@@ -562,8 +631,8 @@
       <path d="M180 330C300 250 420 230 520 250s200 30 300 0 140-30 180-20" fill="none" stroke="#e2b264" stroke-width="4" stroke-dasharray="10 10" opacity=".8"/>
       <path d="M180 330c80-30 180-50 280-40s200 30 300 20 120-20 160-10" fill="none" stroke="#f7dfae" stroke-width="1.5" opacity=".3"/>
       ${stops}
-      <text x="60" y="60" font-family="Georgia,serif" font-size="26" fill="#f7dfae" letter-spacing="3">LA PISTE DE THÉODOROS</text>
-      <text x="60" y="88" font-family="Arial,sans-serif" font-size="14" fill="#bcb09a">De Montpellier au cap Sounion · carte schématique</text>
+      <text x="60" y="60" font-family="Georgia,serif" font-size="26" fill="#f7dfae" letter-spacing="3">LA PISTE DU PROVISEUR</text>
+      <text x="60" y="88" font-family="Arial,sans-serif" font-size="14" fill="#bcb09a">De Montpellier au cap Sounion</text>
       <g transform="translate(860 470)" fill="none" stroke="#e2b264" stroke-width="1.5" opacity=".6"><circle r="30"/><path d="M0-20 5 0 0 20-5 0z" fill="#e2b264"/><text x="-4" y="-34" font-family="Georgia,serif" font-size="12" fill="#e2b264">N</text></g>
       <rect width="1000" height="560" fill="none" stroke="#e2b264" stroke-width="2" opacity=".3"/>
     </svg>`;
@@ -573,9 +642,9 @@
     const here = currentStop();
     const legend = D.MAP_STOPS.map((s) => `<div class="map-leg ${s.n < here ? 'done' : ''} ${s.n === here ? 'current' : ''}"><span class="n">${s.n}</span><span><span class="t">${esc(s.place)}</span><span class="s">${esc(s.detail)}</span></span></div>`).join('');
     openModal(`
-      ${head('Carte du voyage', 'La piste de Théodoros')}
+      ${head('Carte du voyage', 'La piste du proviseur')}
       <div class="panel-body">
-        <div class="map-wrap">${mapSvg()}</div>
+        <div class="map-wrap"><img src="assets/maps/mers.jpg" alt="Carte réelle du voyage, de Montpellier au cap Sounion"></div>
         <div class="map-legend">${legend}</div>
       </div>
       <div class="panel-foot">
@@ -587,8 +656,8 @@
   /* ---------- carnet ---------- */
   function openCarnet(tab = 'answers') {
     backTo = null;
-    const seen = Object.keys(state.seen).filter((k) => D.QUESTIONS[k]).length;
-    const done = allQuestionsSeen();
+    const answered = Object.values(D.QUESTIONS).filter((q) => isAnswered(q.id)).length;
+    const done = allQuestionsAnswered();
     const tabs = `<div class="carnet-tabs">
       <button class="carnet-tab ${tab === 'answers' ? 'active' : ''}" type="button" data-tab="answers">Mes réponses</button>
       <button class="carnet-tab ${tab === 'conclusions' ? 'active' : ''}" type="button" data-tab="conclusions">À retenir</button>
@@ -599,23 +668,23 @@
       content = `<div class="carnet-cards">${D.CONCLUSIONS.map((c) => `<div class="carnet-card"><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p></div>`).join('')}</div>`;
     } else {
       content = `<div class="carnet-list">${Object.values(D.QUESTIONS).sort((a, b) => a.n - b.n).map((q) => {
-        const isDone = Boolean(state.seen[q.id]);
-        const note = (state.notes[q.id] || '').trim();
+        const isDone = isAnswered(q.id);
+        const text = answerText(q).trim();
         return `<div class="carnet-item ${isDone ? 'done' : ''}">
           <span class="n">${isDone ? '✓' : q.n}</span>
           <div class="body">
             <p class="qt">${esc(q.title)}</p>
-            <p class="st">Question ${q.n} · ${isDone ? 'ouverte' : 'à ouvrir'}</p>
-            ${note ? `<p class="note">${esc(note)}</p>` : ''}
+            <p class="st">Question ${q.n} · ${isDone ? 'répondue' : 'à répondre'}</p>
+            ${isDone && text ? `<p class="note">${esc(text)}</p>` : ''}
           </div>
-          <button class="edit" type="button" data-open-q="${q.id}">${isDone ? 'Revoir' : 'Ouvrir'}</button>
+          <button class="edit" type="button" data-open-q="${q.id}">${isDone ? 'Revoir' : 'Répondre'}</button>
         </div>`;
       }).join('')}</div>`;
     }
 
     const finish = done
       ? `<button class="btn primary small" type="button" data-complete>Terminer l’enquête</button>`
-      : `<span class="foot-note">Ouvrez les 19 questions pour terminer.</span>`;
+      : `<span class="foot-note">Répondez aux ${TOTAL} questions pour terminer.</span>`;
     const complete = state.completed
       ? `<button class="btn ghost small" type="button" data-complete>Voir la fin</button>`
       : finish;
@@ -627,7 +696,7 @@
         ${content}
       </div>
       <div class="panel-foot">
-        <span class="foot-note">${seen} / ${TOTAL} questions · ${esc(names())}</span>
+        <span class="foot-note">${answered} / ${TOTAL} réponses · ${esc(names())}</span>
         <div class="foot-actions">
           <button class="btn ghost small" type="button" data-print><svg class="ico"><use href="#i-print"/></svg>Imprimer</button>
           ${complete}
@@ -651,17 +720,20 @@
   }
 
   function complete() {
-    if (!allQuestionsSeen()) { toast('Ouvrez encore quelques questions avant de terminer.'); return; }
+    if (!allQuestionsAnswered()) { toast(`Répondez encore à ${TOTAL - Object.values(D.QUESTIONS).filter((q) => isAnswered(q.id)).length} question(s) avant de terminer.`); return; }
     state.completed = true;
     save();
     const minutes = state.startedAt ? Math.max(1, Math.round((Date.now() - state.startedAt) / 60000)) : 1;
+    const auto = ['q6', 'q9', 'q12', 'q16', 'q18'];
+    const score = auto.filter((id) => state.answers[id] && state.answers[id].correct).length;
     openModal(`
       <div class="complete">
         ${laurelSvg()}
         <h2>Enquête terminée</h2>
-        <p class="sub">${esc(names())}, vous avez suivi la piste de Théodoros de Montpellier au cap Sounion.</p>
+        <p class="sub">${esc(names())}, vos réponses sont enregistrées. Vous avez suivi la piste du proviseur de Montpellier au cap Sounion.</p>
         <div class="stats">
-          <div class="stat"><b>${TOTAL}/${TOTAL}</b><span>questions</span></div>
+          <div class="stat"><b>${TOTAL}/${TOTAL}</b><span>réponses</span></div>
+          <div class="stat"><b>${score}/5</b><span>QCM</span></div>
           <div class="stat"><b>6</b><span>actes</span></div>
           <div class="stat"><b>${minutes} min</b><span>d’enquête</span></div>
         </div>
@@ -669,28 +741,34 @@
           <button class="btn primary" type="button" data-carnet>Revoir mon carnet</button>
           <button class="btn ghost" type="button" data-restart>Recommencer</button>
         </div>
-        <p class="foot-note" style="margin-top:1.1cqw;color:var(--dim)">Le carnet peut être imprimé pour garder une trace de vos réponses.</p>
+        <p class="foot-note" style="margin-top:1.1cqw;color:var(--dim)">Le carnet peut être imprimé : le professeur y corrigera les réponses rédigées.</p>
       </div>`);
   }
 
   /* ---------- impression ---------- */
-  function printCarnet() {
-    const rows = Object.values(D.QUESTIONS).sort((a, b) => a.n - b.n).map((q) => `
-      <div class="print-q">
+  function carnetPrintHtml() {
+    const rows = Object.values(D.QUESTIONS).sort((a, b) => a.n - b.n).map((q) => {
+      const text = answerText(q).trim() || '(sans réponse)';
+      return `<div class="print-q">
         <div class="n">Question ${q.n} — ${esc(q.title)}</div>
         <div class="p">${esc(q.prompt)}${q.sub ? `<br><i>${esc(q.sub)}</i>` : ''}</div>
-        <div class="lines"></div><div class="lines"></div><div class="lines"></div>
-      </div>`).join('');
-    const notes = Object.values(D.QUESTIONS).sort((a, b) => a.n - b.n).filter((q) => (state.notes[q.id] || '').trim()).map((q) => `<li><b>Question ${q.n}.</b> ${esc(state.notes[q.id])}</li>`).join('');
-    $('#printRoot').innerHTML = `
+        <div class="answer">${esc(text)}</div>
+      </div>`;
+    }).join('');
+    const conclusions = D.CONCLUSIONS.map((c) => `<li><b>${esc(c.title)}.</b> ${esc(c.text)}</li>`).join('');
+    return `
       <div class="print-head">
-        <h1>Le monde des cités grecques — mon carnet d’enquête</h1>
-        <p class="print-sub">Sur la piste de Théodoros · Histoire · 6e</p>
+        <h1>Le monde des cités grecques — copie de l’élève</h1>
+        <p class="print-sub">Sur la piste du proviseur · Histoire · 6e</p>
       </div>
       <p class="print-names">Binôme : ${esc(names())} — Classe : ........ — Date : ....... / ....... / 2026</p>
       ${rows}
-      ${notes ? `<div class="print-answers"><h3>Mes brouillons</h3><ul>${notes}</ul></div>` : ''}
+      <div class="print-answers"><h3>À retenir</h3><ul>${conclusions}</ul></div>
       <p class="print-foot">Le monde des cités grecques · adaptation interactive de l’enquête de Yannick Sanchez · 2026</p>`;
+  }
+
+  function printCarnet() {
+    $('#printRoot').innerHTML = carnetPrintHtml();
     window.print();
   }
 
@@ -707,7 +785,7 @@
   function bindEvents() {
     $('#btnStart').addEventListener('click', () => {
       if (state.started) {
-        if (!window.confirm('Recommencer l’enquête ? Les brouillons enregistrés seront effacés.')) return;
+        if (!window.confirm('Recommencer l’enquête ? Les réponses enregistrées seront effacées.')) return;
         begin(true);
       } else {
         begin(true);
@@ -728,7 +806,9 @@
 
     $('#qrail').addEventListener('click', (e) => {
       const chip = e.target.closest('[data-q]');
-      if (chip) openQuestion(chip.dataset.q);
+      if (!chip) return;
+      if (!contextRead()) { toast('Lisez d’abord tout le contexte en bas à gauche.'); return; }
+      openQuestion(chip.dataset.q);
     });
     $('#hotspots').addEventListener('click', (e) => {
       const spot = e.target.closest('[data-doc]');
@@ -762,17 +842,9 @@
       if (t.closest('[data-complete]')) { complete(); return; }
       if (t.closest('[data-carnet]')) { openCarnet('conclusions'); return; }
       if (t.closest('[data-restart]')) {
-        if (window.confirm('Recommencer l’enquête ? Les brouillons enregistrés seront effacés.')) {
+        if (window.confirm('Recommencer l’enquête ? Les réponses enregistrées seront effacées.')) {
           begin(true);
         }
-        return;
-      }
-      if (t.closest('[data-save-close]')) {
-        const qid = t.closest('[data-save-close]').dataset.saveClose;
-        const ta = $('#qNotes');
-        if (qid && ta) { state.notes[qid] = ta.value; save(); }
-        closeModal();
-        toast('Brouillon enregistré sur cet iPad.');
         return;
       }
     });
@@ -805,14 +877,19 @@
       showScene(debugScene);
       const q = params.get('q');
       const doc = params.get('doc');
-      if (q && D.QUESTIONS[q]) setTimeout(() => openQuestion(q), 650);
+      if (q && D.QUESTIONS[q]) setTimeout(() => openQuestion(q, null, true), 650);
       else if (doc && D.DOCS[doc]) setTimeout(() => openDoc(doc), 650);
       else if (params.get('rules')) setTimeout(() => openRules(false), 500);
       else if (params.get('carnet')) setTimeout(() => openCarnet(params.get('carnet') === 'conclusions' ? 'conclusions' : 'answers'), 650);
       else if (params.get('map')) setTimeout(() => openMap(), 650);
       else if (params.get('finish')) {
-        Object.keys(D.QUESTIONS).forEach((k) => { state.seen[k] = true; });
+        Object.keys(D.QUESTIONS).forEach((k) => {
+          state.answers[k] = Object.assign({}, state.answers[k] || {}, { done: true, text: (state.answers[k] && state.answers[k].text) || 'Réponse de démonstration.' });
+        });
         setTimeout(() => complete(), 700);
+      }
+      else if (params.get('printcopy')) {
+        $('#printRoot').innerHTML = carnetPrintHtml();
       }
       return;
     }

@@ -1,0 +1,110 @@
+{
+  "sounion": {
+    "title": "Temple de Poséidon au coucher du soleil, cap Sounion",
+    "author": "Wikimedia Commons (Temple of Poseidon at Cape Sounion, Greece)",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Poseidon_at_Cape_Sounion,_Greece.jpg"
+  },
+  "delphes": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Delphi_BW_2017-10-08_11-38-38.jpg/1920px-Delphi_BW_2017-10-08_11-38-38.jpg",
+    "title": "Temple d’Apollon, Delphes",
+    "author": "Berthold Werner",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Delphi_BW_2017-10-08_11-38-38.jpg",
+    "mode": "fit"
+  },
+  "stade": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Ancient_stadium_at_Delphi%2C_Greece.jpg/1920px-Ancient_stadium_at_Delphi%2C_Greece.jpg",
+    "title": "Stade antique de Delphes",
+    "author": "Inconnu / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ancient_stadium_at_Delphi,_Greece.jpg",
+    "mode": "fit"
+  },
+  "pythie": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Oracle_of_Delphi%2C_red-figure_kylix%2C_440-430_BC%2C_Kodros_Painter%2C_Berlin_F_2538%2C_141666.jpg/1920px-Oracle_of_Delphi%2C_red-figure_kylix%2C_440-430_BC%2C_Kodros_Painter%2C_Berlin_F_2538%2C_141666.jpg",
+    "title": "La Pythie, coupe attique à figures rouges",
+    "author": "Kodros Painter / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Oracle_of_Delphi,_red-figure_kylix,_440-430_BC,_Kodros_Painter,_Berlin_F_2538,_141666.jpg",
+    "mode": "fit"
+  },
+  "coin": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Greece%2C_5th_century_BC_-_Athenian_Tetradrachm-_Owl_%28reverse%29_-_1920.267.b_-_Cleveland_Museum_of_Art.tif/lossy-page1-1920px-Greece%2C_5th_century_BC_-_Athenian_Tetradrachm-_Owl_%28reverse%29_-_1920.267.b_-_Cleveland_Museum_of_Art.tif.jpg",
+    "title": "Tétradrachme athénien, revers à la chouette",
+    "author": "Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Greece,_5th_century_BC_-_Athenian_Tetradrachm-_Owl_(reverse)_-_1920.267.b_-_Cleveland_Museum_of_Art.tif",
+    "mode": "fit"
+  },
+  "sphinx": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Marble_Sphinx_Acropolis_Museum_632.jpg",
+    "title": "Sphinx du musée de l’Acropole",
+    "author": "Marsyas",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marble_Sphinx_Acropolis_Museum_632.jpg",
+    "mode": "fit"
+  },
+  "poseidon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Bronze_Zeus_or_Poseidon_NAMA_X_15161_Athens_Greece.jpg/1920px-Bronze_Zeus_or_Poseidon_NAMA_X_15161_Athens_Greece.jpg",
+    "title": "Bronze de Zeus ou Poséidon, musée national d’Athènes",
+    "author": "George E. Koronaios",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bronze_Zeus_or_Poseidon_NAMA_X_15161_Athens_Greece.jpg",
+    "mode": "fit"
+  },
+  "acropole": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Acropolis_Parthenon_Athens_Greece.jpg/1920px-Acropolis_Parthenon_Athens_Greece.jpg",
+    "title": "L’Acropole et le Parthénon, Athènes",
+    "author": "George E. Koronaios",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Acropolis_Parthenon_Athens_Greece.jpg",
+    "mode": "fit"
+  },
+  "patras": {
+    "title": "Taverne grecque, terrasse",
+    "author": "Dietmar Rabich",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taverna_Kyclades_(52282787113).jpg"
+  },
+  "ferry": {
+    "title": "Ferry Minoan Lines à Patras",
+    "author": "K. Krallis",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20081115-Patras-IkarusPalace.JPG"
+  },
+  "hotel": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Hotel_Hallway_8263.jpg/1920px-Hotel_Hallway_8263.jpg",
+    "title": "Couloir d’hôtel",
+    "author": "Schezar",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hotel_Hallway_8263.jpg",
+    "mode": "fit"
+  },
+  "taverna": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Taverna_Kyclades_%2852282787113%29.jpg/1920px-Taverna_Kyclades_%2852282787113%29.jpg",
+    "title": "Taverne grecque",
+    "author": "Dietmar Rabich",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taverna_Kyclades_(52282787113).jpg",
+    "mode": "fit"
+  },
+  "musee": {
+    "title": "Intérieur du musée de l’Acropole",
+    "author": "Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Interior_of_the_New_Acropolis_Museum_1.jpg"
+  },
+  "fishing": {
+    "title": "Bateaux de pêche, port d’Ano Symi",
+    "author": "Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fishing_boats._Ano_Symi_harbor,_Greece.jpg"
+  },
+  "athenes-ville": {
+    "title": "Vue d’Athènes et de l’Acropole depuis la colline de Philopappos",
+    "author": "Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg"
+  }
+}

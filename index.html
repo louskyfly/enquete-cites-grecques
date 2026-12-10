@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#050f16">
-<meta name="description" content="Le monde des cités grecques — un jeu de piste interactif pour la classe de 6e : de Montpellier à Delphes, Athènes et au cap Sounion, sur la piste du proviseur.">
+<meta name="theme-color" content="#f4ead9">
+<meta name="description" content="Le monde des cités grecques — un carnet de voyage interactif pour la classe de 6e : de Montpellier à Delphes, Athènes et au cap Sounion, sur la piste du proviseur.">
 <title>Le monde des cités grecques — La chasse au proviseur</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -15,59 +15,78 @@
 
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6.5 8.5 4l7 3 5.5-2.5v15L15.5 22l-7-3L3 21.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 4v15M15.5 7v15" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.5-1.2 5.3-1.2 8 0v14c-2.7-1.2-5.5-1.2-8 0zM12 5.5c2.7-1.2 5.5-1.2 8 0v14c-2.5-1.2-5.3-1.2-8 0z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
   <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.4 9.2c0-1.6 1.2-2.7 2.7-2.7 1.6 0 2.7 1 2.7 2.5 0 1.2-.7 1.8-1.7 2.4-.8.5-1.1 1-1.1 1.8v.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1" fill="currentColor"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 15.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.5 9.2a12.5 12.5 0 0 1 17 0M6.8 12.7a7.5 7.5 0 0 1 10.4 0M10 16.2a3 3 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="19.4" r="1.2" fill="currentColor"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 8.5A8.5 8.5 0 1 0 20.2 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M20.5 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="15" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 5.5M4 5v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5 13.8 9l6.7 1.8-6.7 1.9L12 19.5l-1.8-6.8L3.5 10.8 10.2 9z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="15" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 8.5A8.5 8.5 0 1 0 20.2 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M20.5 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <div id="app">
   <div id="game">
     <div id="stage">
       <div id="art" class="scene-art" aria-hidden="true"></div>
-      <div class="vignette" aria-hidden="true"></div>
 
-      <header class="hud" id="hud">
-        <div class="chapter">
-          <p class="eyebrow" id="hudEyebrow">Enquête · Grèce antique · 6e</p>
-          <h1 id="hudTitle">Le monde des cités grecques</h1>
+      <header class="topbar" id="hud">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 3h18v4H7v4h10v4H7v6h14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+          <span class="brand-name">Le monde des cités grecques</span>
+        </div>
+        <div class="scene-head">
+          <p class="eyebrow" id="hudEyebrow">Acte I · Le voyage · 6<sup>e</sup></p>
+          <h1 id="hudTitle">Le départ</h1>
           <p id="hudPlace">Montpellier · 7 h 00</p>
         </div>
-        <div class="hud-actions">
-          <button class="icon-btn" id="btnMap" type="button" title="Carte du voyage"><svg class="ico"><use href="#i-map"/></svg><span>Carte</span></button>
-          <button class="icon-btn" id="btnCarnet" type="button" title="Mon carnet"><svg class="ico"><use href="#i-book"/></svg><span>Carnet</span><b id="carnetCount">0/19</b></button>
-          <button class="icon-btn" id="btnHelp" type="button" title="Consignes"><svg class="ico"><use href="#i-question"/></svg><span>Aide</span></button>
+        <div class="top-actions">
+          <button class="top-btn" id="btnMap" type="button"><svg class="ico"><use href="#i-map"/></svg><span>Carte</span></button>
+          <button class="top-btn" id="btnCarnet" type="button"><svg class="ico"><use href="#i-book"/></svg><span>Carnet</span><b id="carnetCount">0/19</b></button>
+          <button class="top-btn" id="btnHelp" type="button"><svg class="ico"><use href="#i-question"/></svg><span>Aide</span></button>
           <span class="save-pill" id="saveState"><i></i>Sauvegardé</span>
         </div>
       </header>
 
       <div id="hotspots" class="hotspots"></div>
-      <aside id="qrail" class="qrail" aria-label="Questions de la scène"></aside>
 
-      <div class="dialogue" id="dialogue">
-        <p class="who" id="dlgWho">Narrateur</p>
-        <p class="text" id="dlgText"></p>
-        <button class="next" id="dlgNext" type="button">Continuer <svg class="ico"><use href="#i-arrow"/></svg></button>
-      </div>
+      <section class="context-panel" id="dialogue">
+        <div class="context-main">
+          <div class="context-meta">
+            <span class="context-tag">Récit</span>
+            <span class="beat-dots" id="beatDots" aria-hidden="true"></span>
+          </div>
+          <p class="context-speaker" id="dlgWho">Narrateur</p>
+          <p class="context-text" id="dlgText"></p>
+          <button class="read-next" id="dlgNext" type="button">Lire la suite <svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
+        <aside class="context-side">
+          <div class="progressline">
+            <span id="progressLabel">0 / 19 réponses</span>
+            <div class="bar"><i id="progressBar"></i></div>
+          </div>
+          <button class="questions-btn locked" id="btnQuestions" type="button">
+            <span class="q-lock"><svg class="ico"><use href="#i-lock"/></svg></span>
+            <span class="q-label">Questions</span>
+            <span class="q-badge" id="questionsBadge">1</span>
+          </button>
+          <p class="side-hint" id="questionsHint">Lisez tout le contexte pour débloquer les questions.</p>
+        </aside>
+      </section>
 
-      <div class="progressline">
-        <span id="sceneCounter">Étape 1 / 16</span>
-        <span class="bar"><i id="progressBar"></i></span>
-        <span id="progressLabel">0 / 19 questions</span>
-      </div>
-
-      <div class="act-stamp" id="actStamp" aria-hidden="true">Acte I</div>
+      <div id="sceneCounter" hidden></div>
     </div>
 
     <div class="title-screen" id="titleScreen">
-      <div class="title-inner">
+      <div class="title-card">
         <p class="kicker">Enquête n° 2 · Histoire · 6<sup>e</sup></p>
         <h1>Le monde<br><span>des cités grecques</span></h1>
         <p class="tag">Le proviseur a disparu. Retrouvez-le en Grèce.</p>
@@ -80,18 +99,17 @@
           </label>
         </div>
         <div class="title-actions">
-          <button class="btn primary" id="btnStart" type="button">Commencer l'enquête</button>
-          <button class="btn ghost" id="btnResume" type="button" hidden>Reprendre l'enquête</button>
+          <button class="btn primary" id="btnStart" type="button">Commencer l’enquête</button>
+          <button class="btn ghost" id="btnResume" type="button" hidden>Reprendre l’enquête</button>
         </div>
         <p class="meta">6 actes · 19 questions · environ 55 minutes</p>
       </div>
-      <p class="title-foot">D'après l'enquête de Yannick Sanchez · adaptation interactive 2026</p>
-      <p class="title-save"><i></i> Sauvegarde locale</p>
+      <p class="title-foot">D’après l’enquête de Yannick Sanchez · adaptation 2026</p>
     </div>
 
     <div class="rotate" id="rotate">
       <svg class="ico"><use href="#i-rotate"/></svg>
-      <p>Passez l'iPad en paysage</p>
+      <p>Passez l’iPad en paysage</p>
     </div>
 
     <div class="modal-layer" id="modalLayer">
@@ -106,5 +124,7 @@
 <script src="art.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
+  <script src="mqtt.min.js"></script>
+  <script src="clio-edit.js" data-project="proj_grece"></script>
 </body>
 </html>
